@@ -1,4 +1,9 @@
-
+import {
+	ArrowLeft,
+	ArrowRight,
+	ChevronsLeft,
+	ChevronsRight
+} from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
@@ -24,14 +29,18 @@ const ProductPagination = (props: { count?: number }) => {
 
 	const onPrevButtonClick = () => {
 		setPage(currentPage - 1)
-
-		console.log(offset)
 	}
 
 	const onNextButtonClick = () => {
 		setPage(currentPage + 1)
+	}
 
-		console.log(offset)
+	const onBigPrevButtonClick = () => {
+		setPage(currentPage - 5)
+	}
+
+	const onBigNextButtonClick = () => {
+		setPage(currentPage + 5)
 	}
 
 	const onLimitChange = (value: string) => {
@@ -70,11 +79,37 @@ const ProductPagination = (props: { count?: number }) => {
 				Стрница {currentPage} из {pagesCount}
 			</div>
 			<div className='flex items-center space-x-2'>
-				<Button variant='outline' size='sm' onClick={onPrevButtonClick}>
-					Previous
+				<Button
+					variant='outline'
+					size='sm'
+					onClick={onBigPrevButtonClick}
+					disabled={currentPage <= 5}
+				>
+					<ChevronsLeft />
 				</Button>
-				<Button variant='outline' size='sm' onClick={onNextButtonClick}>
-					Next
+				<Button
+					variant='outline'
+					size='sm'
+					onClick={onPrevButtonClick}
+					disabled={currentPage === 1}
+				>
+					<ArrowLeft />
+				</Button>
+				<Button
+					variant='outline'
+					size='sm'
+					onClick={onNextButtonClick}
+					disabled={currentPage === pagesCount}
+				>
+					<ArrowRight />
+				</Button>
+				<Button
+					variant='outline'
+					size='sm'
+					onClick={onBigNextButtonClick}
+					disabled={currentPage >= pagesCount - 5}
+				>
+					<ChevronsRight />
 				</Button>
 			</div>
 		</div>

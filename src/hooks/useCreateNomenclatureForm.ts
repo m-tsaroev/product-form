@@ -4,9 +4,12 @@ import { useForm } from 'react-hook-form'
 import { toast } from 'sonner'
 import z from 'zod'
 
+import { useDialogsModalsStore } from '@/store/dialogsModals'
+
 import { INomenclatureBody } from '@/shared/types/nomenclatureBody.types'
 
 import { nomenclatureService } from '@/sevices/nomenclature.service'
+import { useNomenclaturs } from '@/hooks/useNomeclaturs'
 
 const formSchema = z.object({
 	name: z.string().min(1, 'Заполните название'),
@@ -29,6 +32,7 @@ const formSchema = z.object({
 })
 
 type FormValues = z.infer<typeof formSchema>
+
 
 export const useCreateNomenclatureForm = () => {
 	const form = useForm<FormValues>({
@@ -54,10 +58,14 @@ export const useCreateNomenclatureForm = () => {
 		}
 	})
 
-	const {mutate, isPending} = useMutation({
+	const close = useDialogsModalsStore(state => state.close)
+
+  const {refetch: refetchNomenclaturs} = useNomenclaturs()
+
+	const { mutate, isPending } = useMutation({
 		mutationKey: ['createNomenclature'],
 		mutationFn: (data: INomenclatureBody) =>
-			nomenclatureService.setNomenclature([data]),
+			nomenclatureService.setNomenclature(data),
 		onSuccess() {
 			form.reset()
 			toast.success('Вы создали номенклатуру')
@@ -72,9 +80,40 @@ export const useCreateNomenclatureForm = () => {
 		}
 	})
 
-  const onSubmit = (data: INomenclatureBody) => {
-    mutate(data)
-  }
+	const onSubmit = (data: INomenclatureBody) => {
+		mutate(data)
+    refetchNomenclaturs()
+		close()
+	}
 
-  return {isPending, onSubmit, form, mutate}
+	const generateSEO = () => {
+		const name = form.getValues('name')
+		if (!name) {
+			toast.error('Сначала введите название товара')
+			return
+		}
+		form.setValue('seo_title', `Купить ${name} недорого`)
+		form.setValue(
+			'seo_description',
+			`Лучшие цены на ${name} в нашем магазине. Быстрая доставка.`
+		)
+		form.setValue('seo_keywords', `${name}, купить, цена`)
+		toast.success('SEO сгенерировано (тест)')
+	}
+
+	const improveDescription = () => {
+		const desc = form.getValues('description_long')
+		if (!desc) {
+			toast.error('Сначала введите длинное описание')
+			return
+		}
+		const improved =
+			desc.charAt(0).toUpperCase() +
+			desc.slice(1) +
+			(desc.endsWith('.') ? '' : '.')
+		form.setValue('description_long', improved)
+		toast.success('Описание улучшено (тест)')
+	}
+
+	return { isPending, onSubmit, form, mutate, generateSEO, improveDescription }
 }

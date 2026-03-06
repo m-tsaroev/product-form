@@ -57,5 +57,5 @@ export const useNomenclaturs = () => {
 		}
 	})
 
-	return { isPending, isFetching, data, error, deleteNomen }
+	return { isPending, isFetching, data, error, deleteNomen, refetch }
 }

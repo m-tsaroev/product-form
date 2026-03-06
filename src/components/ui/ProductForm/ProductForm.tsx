@@ -1,0 +1,408 @@
+'use client'
+
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import {
+	Form,
+	FormControl,
+	FormField,
+	FormItem,
+	FormLabel,
+	FormMessage
+} from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue
+} from '@/components/ui/select'
+import { Textarea } from '@/components/ui/textarea'
+
+import { useDialogsModalsStore } from '@/store/dialogsModals'
+
+import {
+	useCreateNomenclatureForm
+} from '@/hooks/useCreateNomenclatureForm'
+import { CASHBACK_TYPES, CATEGORIES, UNITS } from '@/shared/constants/selects.constans'
+
+const ProductForm = () => {
+	const { onSubmit, isPending, form, generateSEO, improveDescription } =
+		useCreateNomenclatureForm()
+
+	const close = useDialogsModalsStore(state => state.close)
+
+	return (
+		<Form {...form}>
+			<form onSubmit={form.handleSubmit(onSubmit)} className='space-y-6'>
+				<Card>
+					<CardHeader>
+						<CardTitle>Основная информация</CardTitle>
+					</CardHeader>
+					<CardContent className='space-y-4'>
+						<FormField
+							control={form.control}
+							name='name'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Название *</FormLabel>
+									<FormControl>
+										<Input placeholder='Например, Смартфон X' {...field} />
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+						<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+							<FormField
+								control={form.control}
+								name='code'
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel>Артикул</FormLabel>
+										<FormControl>
+											<Input placeholder='ART-001' {...field} />
+										</FormControl>
+									</FormItem>
+								)}
+							/>
+							<FormField
+								control={form.control}
+								name='marketplace_price'
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel>Цена</FormLabel>
+										<FormControl>
+											<Input
+												type='number'
+												step='0.01'
+												placeholder='500'
+												{...field}
+												onChange={e => field.onChange(e.target.valueAsNumber)}
+											/>
+										</FormControl>
+									</FormItem>
+								)}
+							/>
+						</div>
+					</CardContent>
+				</Card>
+
+				<Card>
+					<CardHeader>
+						<CardTitle>Описания</CardTitle>
+					</CardHeader>
+					<CardContent className='space-y-4'>
+						<FormField
+							control={form.control}
+							name='description_short'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Краткое описание</FormLabel>
+									<FormControl>
+										<Textarea placeholder='Кратко о товаре' {...field} />
+									</FormControl>
+								</FormItem>
+							)}
+						/>
+						<FormField
+							control={form.control}
+							name='description_long'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Полное описание</FormLabel>
+									<FormControl>
+										<Textarea placeholder='Подробное описание' {...field} />
+									</FormControl>
+								</FormItem>
+							)}
+						/>
+						<Button
+							type='button'
+							variant='outline'
+							size='sm'
+							onClick={improveDescription}
+						>
+							✨ Улучшить описание
+						</Button>
+					</CardContent>
+				</Card>
+
+				<Card>
+					<CardHeader>
+						<CardTitle>Категории и единицы</CardTitle>
+					</CardHeader>
+					<CardContent className='space-y-4'>
+						<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+							<FormField
+								control={form.control}
+								name='category'
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel>Категория</FormLabel>
+										<Select
+											onValueChange={value =>
+												field.onChange(value ? Number(value) : undefined)
+											}
+											value={field.value?.toString()}
+										>
+											<FormControl>
+												<SelectTrigger>
+													<SelectValue placeholder='Выберите категорию' />
+												</SelectTrigger>
+											</FormControl>
+											<SelectContent>
+												{CATEGORIES.map(cat => (
+													<SelectItem
+														key={cat.value}
+														value={cat.value.toString()}
+													>
+														{cat.label}
+													</SelectItem>
+												))}
+											</SelectContent>
+										</Select>
+									</FormItem>
+								)}
+							/>
+							<FormField
+								control={form.control}
+								name='global_category_id'
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel>Глобальная категория</FormLabel>
+										<Select
+											onValueChange={value =>
+												field.onChange(value ? Number(value) : undefined)
+											}
+											value={field.value?.toString()}
+										>
+											<FormControl>
+												<SelectTrigger>
+													<SelectValue placeholder='Выберите глобальную категорию' />
+												</SelectTrigger>
+											</FormControl>
+											<SelectContent>
+												{CATEGORIES.map(cat => (
+													<SelectItem
+														key={cat.value}
+														value={cat.value.toString()}
+													>
+														{cat.label}
+													</SelectItem>
+												))}
+											</SelectContent>
+										</Select>
+									</FormItem>
+								)}
+							/>
+						</div>
+						<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+							<FormField
+								control={form.control}
+								name='unit'
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel>Единица измерения</FormLabel>
+										<Select
+											onValueChange={value =>
+												field.onChange(value ? Number(value) : undefined)
+											}
+											value={field.value?.toString()}
+										>
+											<FormControl>
+												<SelectTrigger>
+													<SelectValue placeholder='Выберите единицу' />
+												</SelectTrigger>
+											</FormControl>
+											<SelectContent>
+												{UNITS.map(unit => (
+													<SelectItem
+														key={unit.value}
+														value={unit.value.toString()}
+													>
+														{unit.label}
+													</SelectItem>
+												))}
+											</SelectContent>
+										</Select>
+									</FormItem>
+								)}
+							/>
+							<FormField
+								control={form.control}
+								name='cashback_type'
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel>Тип кэшбэка</FormLabel>
+										<Select
+											onValueChange={field.onChange}
+											defaultValue={field.value}
+										>
+											<FormControl>
+												<SelectTrigger>
+													<SelectValue placeholder='Выберите тип кэшбэка' />
+												</SelectTrigger>
+											</FormControl>
+											<SelectContent>
+												{CASHBACK_TYPES.map(type => (
+													<SelectItem key={type.value} value={type.value}>
+														{type.label}
+													</SelectItem>
+												))}
+											</SelectContent>
+										</Select>
+									</FormItem>
+								)}
+							/>
+						</div>
+						<FormField
+							control={form.control}
+							name='chatting_percent'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Процент кэшбэка</FormLabel>
+									<FormControl>
+										<Input
+											type='number'
+											step='0.1'
+											placeholder='4'
+											{...field}
+											onChange={e => field.onChange(e.target.valueAsNumber)}
+										/>
+									</FormControl>
+								</FormItem>
+							)}
+						/>
+					</CardContent>
+				</Card>
+
+				{/* SEO */}
+				<Card>
+					<CardHeader>
+						<CardTitle>SEO</CardTitle>
+					</CardHeader>
+					<CardContent className='space-y-4'>
+						<FormField
+							control={form.control}
+							name='seo_title'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>SEO заголовок</FormLabel>
+									<FormControl>
+										<Input placeholder='Заголовок для поисковиков' {...field} />
+									</FormControl>
+								</FormItem>
+							)}
+						/>
+						<FormField
+							control={form.control}
+							name='seo_description'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>SEO описание</FormLabel>
+									<FormControl>
+										<Textarea
+											placeholder='Описание для поисковиков'
+											{...field}
+										/>
+									</FormControl>
+								</FormItem>
+							)}
+						/>
+						<FormField
+							control={form.control}
+							name='seo_keywords'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Ключевые слова (через запятую)</FormLabel>
+									<FormControl>
+										<Input placeholder='смартфон, купить, цена' {...field} />
+									</FormControl>
+								</FormItem>
+							)}
+						/>
+						<Button
+							type='button'
+							variant='outline'
+							size='sm'
+							onClick={generateSEO}
+						>
+							✨ Сгенерировать SEO из названия
+						</Button>
+					</CardContent>
+				</Card>
+
+				{/* Адрес и координаты */}
+				<Card>
+					<CardHeader>
+						<CardTitle>Адрес и координаты</CardTitle>
+					</CardHeader>
+					<CardContent className='space-y-4'>
+						<FormField
+							control={form.control}
+							name='address'
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Адрес</FormLabel>
+									<FormControl>
+										<Input placeholder='ул. Ленина, д.1' {...field} />
+									</FormControl>
+								</FormItem>
+							)}
+						/>
+						<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+							<FormField
+								control={form.control}
+								name='latitude'
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel>Широта</FormLabel>
+										<FormControl>
+											<Input
+												type='number'
+												step='any'
+												placeholder='55.7711'
+												{...field}
+												onChange={e => field.onChange(e.target.valueAsNumber)}
+											/>
+										</FormControl>
+									</FormItem>
+								)}
+							/>
+							<FormField
+								control={form.control}
+								name='longitude'
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel>Долгота</FormLabel>
+										<FormControl>
+											<Input
+												type='number'
+												step='any'
+												placeholder='49.1021'
+												{...field}
+												onChange={e => field.onChange(e.target.valueAsNumber)}
+											/>
+										</FormControl>
+									</FormItem>
+								)}
+							/>
+						</div>
+					</CardContent>
+				</Card>
+
+				{/* Кнопки */}
+				<div className='flex justify-end gap-2'>
+					<Button type='button' variant='outline' onClick={() => close()}>
+						Отмена
+					</Button>
+					<Button type='submit'>Создать товар (тест)</Button>
+				</div>
+			</form>
+		</Form>
+	)
+}
+
+export { ProductForm }

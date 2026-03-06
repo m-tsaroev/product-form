@@ -3,9 +3,8 @@ import { NextRequest, NextResponse } from 'next/server'
 const API_BASE = process.env.SERVER_URL
 const TOKEN = process.env.TOKEN
 
-// Добавляем CORS-заголовки к каждому ответу
 function addCorsHeaders(response: NextResponse) {
-	response.headers.set('Access-Control-Allow-Origin', '*') // или ваш домен
+	response.headers.set('Access-Control-Allow-Origin', '*') 
 	response.headers.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
 	response.headers.set('Access-Control-Allow-Headers', 'Content-Type')
 	return response

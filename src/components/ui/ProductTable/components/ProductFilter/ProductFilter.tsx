@@ -4,13 +4,21 @@ import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue
+} from '@/components/ui/select'
 
 import { useNomenclatursFiltersStore } from '@/store/nomenclatursFilters'
+import { CATEGORIES } from '@/shared/constants/selects.constans'
 
 const ProductFilter = () => {
 	const [nameValue, setNameValue] = useState('')
 	const [descriptionValue, setDescriptionValue] = useState('')
-	const [categoryValue, setCategoryValue] = useState('')
+	const [categoryValue, setCategoryValue] = useState<number | null>(null)
 
 	const { setName, setDescriptionLong, setGlobalCategoryId, reset } =
 		useNomenclatursFiltersStore(state => state)
@@ -18,15 +26,14 @@ const ProductFilter = () => {
 	const onClearButtonClick = () => {
 		setNameValue('')
 		setDescriptionValue('')
-		setCategoryValue('')
-    
-    reset()
+		setCategoryValue(null)
+		reset()
 	}
 
-	const onSearcButtonClick = () => {
+	const onSearchButtonClick = () => {
 		setName(nameValue)
 		setDescriptionLong(descriptionValue)
-		setCategoryValue(categoryValue)
+		setGlobalCategoryId(categoryValue)
 	}
 
 	return (
@@ -35,30 +42,35 @@ const ProductFilter = () => {
 				className='max-w-sm'
 				placeholder='Название'
 				value={nameValue}
-				onChange={e => {
-					setNameValue(e.target.value)
-				}}
+				onChange={e => setNameValue(e.target.value)}
 			/>
 			<Input
 				className='max-w-sm'
 				placeholder='Описание'
 				value={descriptionValue}
-				onChange={e => {
-					setDescriptionValue(e.target.value)
-				}}
+				onChange={e => setDescriptionValue(e.target.value)}
 			/>
-			<Input
-				className='max-w-sm'
-				placeholder='Категория товара'
-				value={categoryValue}
-				onChange={e => {
-					setCategoryValue(e.target.value)
-				}}
-			/>
-			<Button type='button' variant={'outline'} onClick={onClearButtonClick}>
+
+			<Select
+				value={categoryValue?.toString() || ''}
+				onValueChange={value => setCategoryValue(value ? Number(value) : null)}
+			>
+				<SelectTrigger className='max-w-sm'>
+					<SelectValue placeholder='Выберите категорию' />
+				</SelectTrigger>
+				<SelectContent>
+					{CATEGORIES.map(cat => (
+						<SelectItem key={cat.value} value={cat.value.toString()}>
+							{cat.label}
+						</SelectItem>
+					))}
+				</SelectContent>
+			</Select>
+
+			<Button type='button' variant='outline' onClick={onClearButtonClick}>
 				Очистить
 			</Button>
-			<Button type='button' onClick={onSearcButtonClick}>
+			<Button type='button' onClick={onSearchButtonClick}>
 				Найти
 			</Button>
 		</div>
