@@ -47,7 +47,7 @@ const ProductTable = (props: DataTableProps) => {
 	const { data, isLoading, count } = props
 
 	const table = useReactTable({
-		data,
+		data: data ?? [],
 		columns,
 		getCoreRowModel: getCoreRowModel()
 	})

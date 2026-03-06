@@ -1,4 +1,4 @@
-export const cutString = (str?: string) => {
+export const cutString = (str?: string | null) => {
   if (!str) {
     return '...'
   }
