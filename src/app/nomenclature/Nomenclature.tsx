@@ -4,7 +4,6 @@ import { Plus } from 'lucide-react'
 import { useEffect } from 'react'
 import { toast } from 'sonner'
 
-import { ProductForm } from '@/components/ui/ProductForm'
 import { ProductFormModal } from '@/components/ui/ProductFormModal'
 import { ProductTable } from '@/components/ui/ProductTable'
 import { Button } from '@/components/ui/button'
@@ -39,7 +38,7 @@ const Nomenclature = () => {
 		<div className='container mx-auto py-10'>
 			<Button onClick={() => open()}>
 				<Plus />
-				<span>Создать товар</span>
+				<span>Создать</span>
 			</Button>
 			<ProductTable
 				isLoading={isFetching || isPending}

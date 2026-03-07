@@ -13,7 +13,8 @@ import {
 } from '@/components/ui/select'
 
 import { useNomenclatursFiltersStore } from '@/store/nomenclatursFilters'
-import { CATEGORIES } from '@/shared/constants/selects.constans'
+
+import { CATEGORIES, NOMEN_TYPES } from '@/shared/constants/selects.constans'
 
 const ProductFilter = () => {
 	const [nameValue, setNameValue] = useState('')
@@ -56,12 +57,28 @@ const ProductFilter = () => {
 				onValueChange={value => setCategoryValue(value ? Number(value) : null)}
 			>
 				<SelectTrigger className='max-w-sm'>
+					<SelectValue placeholder='Выберите тип' />
+				</SelectTrigger>
+				<SelectContent>
+					{NOMEN_TYPES.map(nom => (
+						<SelectItem key={nom.value} value={nom.value.toString()}>
+							{nom.label}
+						</SelectItem>
+					))}
+				</SelectContent>
+			</Select>
+
+			<Select
+				value={categoryValue?.toString() || ''}
+				onValueChange={value => setCategoryValue(value ? Number(value) : null)}
+			>
+				<SelectTrigger className='max-w-sm'>
 					<SelectValue placeholder='Выберите категорию' />
 				</SelectTrigger>
 				<SelectContent>
-					{CATEGORIES.map(cat => (
-						<SelectItem key={cat.value} value={cat.value.toString()}>
-							{cat.label}
+					{CATEGORIES.map(nom => (
+						<SelectItem key={nom.value} value={nom.value.toString()}>
+							{nom.label}
 						</SelectItem>
 					))}
 				</SelectContent>

@@ -1,5 +1,7 @@
 'use client'
 
+import { Star } from 'lucide-react'
+
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import {
@@ -22,13 +24,17 @@ import { Textarea } from '@/components/ui/textarea'
 
 import { useDialogsModalsStore } from '@/store/dialogsModals'
 
+import { useCreateNomenclatureForm } from '@/hooks/useCreateNomenclatureForm'
+
 import {
-	useCreateNomenclatureForm
-} from '@/hooks/useCreateNomenclatureForm'
-import { CASHBACK_TYPES, CATEGORIES, UNITS } from '@/shared/constants/selects.constans'
+	CASHBACK_TYPES,
+	CATEGORIES,
+	NOMEN_TYPES,
+	UNITS
+} from '@/shared/constants/selects.constans'
 
 const ProductForm = () => {
-	const { onSubmit, isPending, form, generateSEO, improveDescription } =
+	const { onSubmit, form, generateSEO, improveDescription } =
 		useCreateNomenclatureForm()
 
 	const close = useDialogsModalsStore(state => state.close)
@@ -41,19 +47,51 @@ const ProductForm = () => {
 						<CardTitle>Основная информация</CardTitle>
 					</CardHeader>
 					<CardContent className='space-y-4'>
-						<FormField
-							control={form.control}
-							name='name'
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel>Название *</FormLabel>
-									<FormControl>
-										<Input placeholder='Например, Смартфон X' {...field} />
-									</FormControl>
-									<FormMessage />
-								</FormItem>
-							)}
-						/>
+						<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+							<FormField
+								control={form.control}
+								name='name'
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel>Название *</FormLabel>
+										<FormControl>
+											<Input placeholder='Например, Смартфон X' {...field} />
+										</FormControl>
+										<FormMessage />
+									</FormItem>
+								)}
+							/>
+							<FormField
+								control={form.control}
+								name='type'
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel>Тип</FormLabel>
+										<Select
+											onValueChange={field.onChange}
+											defaultValue={field.value}
+										>
+											<FormControl>
+												<SelectTrigger>
+													<SelectValue placeholder='Выберите тип' />
+												</SelectTrigger>
+											</FormControl>
+											<SelectContent>
+												{NOMEN_TYPES.map(nom => (
+													<SelectItem
+														key={nom.value}
+														value={nom.value.toString()}
+													>
+														{nom.label}
+													</SelectItem>
+												))}
+											</SelectContent>
+										</Select>
+										<FormMessage />
+									</FormItem>
+								)}
+							/>
+						</div>
 						<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
 							<FormField
 								control={form.control}
@@ -124,7 +162,7 @@ const ProductForm = () => {
 							size='sm'
 							onClick={improveDescription}
 						>
-							✨ Улучшить описание
+							<Star color='orange' fill='yellow' /> Улучшить описание
 						</Button>
 					</CardContent>
 				</Card>
@@ -168,39 +206,6 @@ const ProductForm = () => {
 							/>
 							<FormField
 								control={form.control}
-								name='global_category_id'
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>Глобальная категория</FormLabel>
-										<Select
-											onValueChange={value =>
-												field.onChange(value ? Number(value) : undefined)
-											}
-											value={field.value?.toString()}
-										>
-											<FormControl>
-												<SelectTrigger>
-													<SelectValue placeholder='Выберите глобальную категорию' />
-												</SelectTrigger>
-											</FormControl>
-											<SelectContent>
-												{CATEGORIES.map(cat => (
-													<SelectItem
-														key={cat.value}
-														value={cat.value.toString()}
-													>
-														{cat.label}
-													</SelectItem>
-												))}
-											</SelectContent>
-										</Select>
-									</FormItem>
-								)}
-							/>
-						</div>
-						<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-							<FormField
-								control={form.control}
 								name='unit'
 								render={({ field }) => (
 									<FormItem>
@@ -230,6 +235,9 @@ const ProductForm = () => {
 									</FormItem>
 								)}
 							/>
+						</div>
+
+						<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
 							<FormField
 								control={form.control}
 								name='cashback_type'
@@ -256,25 +264,25 @@ const ProductForm = () => {
 									</FormItem>
 								)}
 							/>
+							<FormField
+								control={form.control}
+								name='chatting_percent'
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel>Процент кэшбэка</FormLabel>
+										<FormControl>
+											<Input
+												type='number'
+												step='0.1'
+												placeholder='4'
+												{...field}
+												onChange={e => field.onChange(e.target.valueAsNumber)}
+											/>
+										</FormControl>
+									</FormItem>
+								)}
+							/>
 						</div>
-						<FormField
-							control={form.control}
-							name='chatting_percent'
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel>Процент кэшбэка</FormLabel>
-									<FormControl>
-										<Input
-											type='number'
-											step='0.1'
-											placeholder='4'
-											{...field}
-											onChange={e => field.onChange(e.target.valueAsNumber)}
-										/>
-									</FormControl>
-								</FormItem>
-							)}
-						/>
 					</CardContent>
 				</Card>
 
@@ -329,7 +337,8 @@ const ProductForm = () => {
 							size='sm'
 							onClick={generateSEO}
 						>
-							✨ Сгенерировать SEO из названия
+							<Star color='orange' fill='yellow' /> Сгенерировать SEO из
+							названия
 						</Button>
 					</CardContent>
 				</Card>
@@ -398,7 +407,7 @@ const ProductForm = () => {
 					<Button type='button' variant='outline' onClick={() => close()}>
 						Отмена
 					</Button>
-					<Button type='submit'>Создать товар (тест)</Button>
+					<Button type='submit'>Создать</Button>
 				</div>
 			</form>
 		</Form>

@@ -49,7 +49,7 @@ export const useNomenclaturs = () => {
 		mutationKey: ['nomenclatur-delete'],
 		mutationFn: (id: string) => nomenclatureService.deleteNomenclature(id),
 		onSuccess(data) {
-			toast.success(`Номенклатура ${data.name} был успешно удалена`)
+			toast.success(`Номенклатура ${data[0].name} был успешно удалена`)
 			refetch()
 		},
 		onError(error) {

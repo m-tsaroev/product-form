@@ -4,6 +4,7 @@ import { ProductForm } from '@/components/ui/ProductForm'
 import {
 	Dialog,
 	DialogContent,
+	DialogDescription,
 	DialogHeader,
 	DialogTitle
 } from '@/components/ui/dialog'
@@ -19,9 +20,12 @@ export function ProductFormModal({
 }: ProductFormModalProps) {
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className='sm:max-w-[800px] max-h-[80vh] overflow-y-auto'>
+			<DialogContent className='sm:max-w-200 max-h-[80vh] overflow-y-auto'>
 				<DialogHeader>
-					<DialogTitle>Создание товара</DialogTitle>
+					<DialogTitle>Создание номенклатуры</DialogTitle>
+					<DialogDescription>
+						Заполните форму для создания номенклатуры
+					</DialogDescription>
 				</DialogHeader>
 				<ProductForm />
 			</DialogContent>

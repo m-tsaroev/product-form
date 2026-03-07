@@ -16,3 +16,12 @@ export const CASHBACK_TYPES = [
 	{ value: 'percent', label: 'Процент' },
 	{ value: 'no_cashback', label: 'Нет' }
 ]
+
+export const NOMEN_TYPES = [
+	{ value: 'product', label: 'Товар' },
+	{ value: 'offer', label: 'Предложение' },
+	{ value: 'work', label: 'Работа' },
+	{ value: 'rental', label: 'Аренда' },
+	{ value: 'resource', label: 'Ресурс' },
+	{ value: 'service', label: 'Услуга' }
+]

@@ -6,10 +6,11 @@ import z from 'zod'
 
 import { useDialogsModalsStore } from '@/store/dialogsModals'
 
+import { useNomenclaturs } from '@/hooks/useNomeclaturs'
+
 import { INomenclatureBody } from '@/shared/types/nomenclatureBody.types'
 
 import { nomenclatureService } from '@/sevices/nomenclature.service'
-import { useNomenclaturs } from '@/hooks/useNomeclaturs'
 
 const formSchema = z.object({
 	name: z.string().min(1, 'Заполните название'),
@@ -33,19 +34,43 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>
 
+const cleanPayload = (data: INomenclatureBody): INomenclatureBody => {
+	const payload: INomenclatureBody = {
+		name: data.name
+	}
+
+	const keys = Object.keys(data) as (keyof INomenclatureBody)[]
+
+	for (const key of keys) {
+		if (key === 'name') {
+			continue
+		}
+
+		const value = data[key]
+
+		if (value === '' || value === 0 || value === null || value === undefined) {
+			continue
+		}
+
+		// Using type assertion to handle dynamic key assignment
+		;(payload as unknown as Record<string, unknown>)[key] = value
+	}
+
+	return payload
+}
 
 export const useCreateNomenclatureForm = () => {
 	const form = useForm<FormValues>({
 		resolver: zodResolver(formSchema),
 		defaultValues: {
 			name: '',
-			type: 'product',
+			type: '',
 			description_short: '',
 			description_long: '',
 			code: '',
 			unit: 0,
 			category: 0,
-			cashback_type: 'lcard_cashback',
+			cashback_type: '',
 			seo_title: '',
 			seo_description: '',
 			seo_keywords: '',
@@ -60,12 +85,12 @@ export const useCreateNomenclatureForm = () => {
 
 	const close = useDialogsModalsStore(state => state.close)
 
-  const {refetch: refetchNomenclaturs} = useNomenclaturs()
+	const { refetch: refetchNomenclaturs } = useNomenclaturs()
 
 	const { mutate, isPending } = useMutation({
 		mutationKey: ['createNomenclature'],
 		mutationFn: (data: INomenclatureBody) =>
-			nomenclatureService.setNomenclature([data]),
+			nomenclatureService.setNomenclature([cleanPayload(data)]),
 		onSuccess() {
 			form.reset()
 			toast.success('Вы создали номенклатуру')
@@ -80,9 +105,13 @@ export const useCreateNomenclatureForm = () => {
 		}
 	})
 
-	const onSubmit = (data: INomenclatureBody) => {
-		mutate(data)
-    refetchNomenclaturs()
+	const onSubmit = (data: FormValues) => {
+		const cleanData = cleanPayload(data)
+		mutate(cleanData)
+
+		setTimeout(() => {
+			refetchNomenclaturs()
+		}, 1000)
 		close()
 	}
 

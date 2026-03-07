@@ -29,7 +29,7 @@ class NomenclatureService {
 	}
 
 	async deleteNomenclature(id: string) {
-		const response: AxiosResponse<INomenclature> = await nomenclaureAxios({
+		const response: AxiosResponse<[INomenclature]> = await nomenclaureAxios({
 			method: 'DELETE',
 			data: [id]
 		})
