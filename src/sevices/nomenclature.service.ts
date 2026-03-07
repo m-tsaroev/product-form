@@ -7,20 +7,28 @@ import {
 import { INomenclatureBody } from '@/shared/types/nomenclatureBody.types'
 import { INomenclatureFilters } from '@/shared/types/nomenclatureFilters.types'
 
-import { nomenclaureAxios } from '@/lib/api'
+import { nomenclatureAxios } from '@/lib/api'
 
 class NomenclatureService {
-	async getNomenclature(params?: INomenclatureFilters) {
+	async getNomenclaturs(params?: INomenclatureFilters) {
 		const response: AxiosResponse<INomenclatureResponse> =
-			await nomenclaureAxios({
+			await nomenclatureAxios({
 				params: params
 			})
 
 		return response.data
 	}
 
+	async getNomenclature(id: string) {
+		const response: AxiosResponse<INomenclature> = await nomenclatureAxios({
+			url: `${process.env.SERVER_URL}/api/v1/nomenclature/${id}/`
+		})
+
+		return response.data
+	}
+
 	async setNomenclature(data: [INomenclatureBody]) {
-		const response: AxiosResponse<INomenclature> = await nomenclaureAxios({
+		const response: AxiosResponse<INomenclature> = await nomenclatureAxios({
 			method: 'POST',
 			data
 		})
@@ -29,9 +37,19 @@ class NomenclatureService {
 	}
 
 	async deleteNomenclature(id: string) {
-		const response: AxiosResponse<[INomenclature]> = await nomenclaureAxios({
+		const response: AxiosResponse<[INomenclature]> = await nomenclatureAxios({
 			method: 'DELETE',
 			data: [id]
+		})
+
+		return response.data
+	}
+
+	async editNomenclature(id: string, data: INomenclatureBody) {
+		const response: AxiosResponse<INomenclature> = await nomenclatureAxios({
+			url: `${process.env.SERVER_URL}/api/v1/nomenclature/${id}/`,
+			method: 'PATCH',
+			data
 		})
 
 		return response.data

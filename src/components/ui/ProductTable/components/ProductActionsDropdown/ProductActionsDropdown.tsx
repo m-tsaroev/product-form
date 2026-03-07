@@ -11,6 +11,8 @@ import {
 	DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 
+import { useDialogsModalsStore } from '@/store/dialogsModals'
+
 import { useNomenclaturs } from '@/hooks/useNomeclaturs'
 
 import { INomenclature } from '@/shared/types/nomenclature.types'
@@ -18,7 +20,17 @@ import { INomenclature } from '@/shared/types/nomenclature.types'
 const ProductActionsDropdown = (props: { data: INomenclature }) => {
 	const { deleteNomen } = useNomenclaturs()
 
+	const setId = useDialogsModalsStore(state => state.setId)
+
 	const { data } = props
+
+	const onEditButtonClick = () => {
+		setId(String(data.id))
+	}
+
+	const onDeleteButtonClick = () => {
+		deleteNomen(String(data.id))
+	}
 
 	return (
 		<DropdownMenu>
@@ -30,12 +42,10 @@ const ProductActionsDropdown = (props: { data: INomenclature }) => {
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align='end'>
 				<DropdownMenuLabel>Действия</DropdownMenuLabel>
-				<DropdownMenuItem>Изменить</DropdownMenuItem>
-				<DropdownMenuItem
-					onClick={() => {
-						deleteNomen(String(data.id))
-					}}
-				>
+				<DropdownMenuItem onClick={onEditButtonClick}>
+					Изменить
+				</DropdownMenuItem>
+				<DropdownMenuItem onClick={onDeleteButtonClick}>
 					Удалить
 				</DropdownMenuItem>
 			</DropdownMenuContent>

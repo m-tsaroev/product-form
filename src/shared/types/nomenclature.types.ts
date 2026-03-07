@@ -1,5 +1,5 @@
 interface INomenclature {
-	name: string 
+	name: string
 	type?: 'product' | 'Не указан'
 	description_short?: string
 	description_long?: string | null
@@ -8,12 +8,13 @@ interface INomenclature {
 	category?: number
 	manufacturer?: number
 	global_category_id?: number | null
-	chatting_percent?: number  | null
-	cashback_type?: 'lcard_cashback'
+	chatting_percent?: number | null
+	cashback_type?: string
 	cashback_value?: number
 	external_id?: string
 	tags?: string[]
 	seo_title?: string
+	marketplace_price: number
 	seo_description?: string
 	seo_keywords?: string[]
 	production_time_min_from?: number
@@ -57,8 +58,8 @@ interface INomenclature {
 }
 
 interface INomenclatureResponse {
-  result: INomenclature[]
-  count: number
+	result: INomenclature[]
+	count: number
 }
 
 export type { INomenclature, INomenclatureResponse }

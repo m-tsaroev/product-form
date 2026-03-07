@@ -33,7 +33,7 @@ export const useNomenclaturs = () => {
 				}
 			],
 			queryFn: () =>
-				nomenclatureService.getNomenclature({
+				nomenclatureService.getNomenclaturs({
 					name,
 					description_long,
 					global_category_id,
