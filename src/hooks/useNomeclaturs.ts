@@ -45,11 +45,15 @@ export const useNomenclaturs = () => {
 			retry: 2
 		})
 
-	const { mutate: deleteNomen } = useMutation({
+	const { mutate: deleteNomen, isPending: isDeleteNomenPending } = useMutation({
 		mutationKey: ['nomenclatur-delete'],
-		mutationFn: (id: string) => nomenclatureService.deleteNomenclature(id),
+		mutationFn: (ids: string[]) => nomenclatureService.deleteNomenclature(ids),
 		onSuccess(data) {
-			toast.success(`Номенклатура ${data[0].name} был успешно удалена`)
+			if (data.length === 1) {
+				toast.success(`Номенклатура ${data[0].name} был успешно удалена`)
+			} else {
+				toast.success(`Номенклатуры были успешно удалены`)
+			}
 			refetch()
 		},
 		onError(error) {
@@ -57,5 +61,13 @@ export const useNomenclaturs = () => {
 		}
 	})
 
-	return { isPending, isFetching, data, error, deleteNomen, refetch }
+	return {
+		isPending,
+		isFetching,
+		data,
+		error,
+		deleteNomen,
+		isDeleteNomenPending,
+		refetch
+	}
 }

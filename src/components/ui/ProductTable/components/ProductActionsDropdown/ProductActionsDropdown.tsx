@@ -29,7 +29,7 @@ const ProductActionsDropdown = (props: { data: INomenclature }) => {
 	}
 
 	const onDeleteButtonClick = () => {
-		deleteNomen(String(data.id))
+		deleteNomen([String(data.id)])
 	}
 
 	return (
