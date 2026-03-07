@@ -65,7 +65,7 @@ export const useCreateNomenclatureForm = () => {
 	const { mutate, isPending } = useMutation({
 		mutationKey: ['createNomenclature'],
 		mutationFn: (data: INomenclatureBody) =>
-			nomenclatureService.setNomenclature(data),
+			nomenclatureService.setNomenclature([data]),
 		onSuccess() {
 			form.reset()
 			toast.success('Вы создали номенклатуру')

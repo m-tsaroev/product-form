@@ -39,7 +39,7 @@ const Nomenclature = () => {
 		<div className='container mx-auto py-10'>
 			<Button onClick={() => open()}>
 				<Plus />
-				<span>Create product</span>
+				<span>Создать товар</span>
 			</Button>
 			<ProductTable
 				isLoading={isFetching || isPending}
