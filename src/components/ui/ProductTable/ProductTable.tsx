@@ -91,16 +91,6 @@ const ProductTable = (props: DataTableProps) => {
 		<div>
 			<ProductFilter />
 			<div className='flex items-center w-full gap-x-4'>
-				<AnimatePresence>
-					<DeleteRowsButton
-						ids={table
-							.getFilteredSelectedRowModel()
-							.rows.map(item => String(item.original.id))}
-						resetFn={() => {
-							table.resetRowSelection()
-						}}
-					/>
-				</AnimatePresence>
 				<div className='overflow-hidden rounded-md border w-full'>
 					<Table>
 						<TableHeader>
@@ -157,6 +147,16 @@ const ProductTable = (props: DataTableProps) => {
 						)}
 					</Table>
 				</div>
+				<AnimatePresence>
+					<DeleteRowsButton
+						ids={table
+							.getFilteredSelectedRowModel()
+							.rows.map(item => String(item.original.id))}
+						resetFn={() => {
+							table.resetRowSelection()
+						}}
+					/>
+				</AnimatePresence>
 			</div>
 			{!isLoading && <ProductPagination count={count} />}
 			{isLoading && (
